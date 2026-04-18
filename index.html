@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Powered API Testing — Deep Research Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0c0f;
+    --surface: #13131a;
+    --surface2: #1a1a24;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #e8e8f0;
+    --muted: #7c7c96;
+    --accent: #6c63ff;
+    --accent2: #00e5a0;
+    --accent3: #ff6b6b;
+    --accent4: #ffb347;
+    --accent5: #4fc3f7;
+    --radius: 10px;
+    --mono: 'DM Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(12,12,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 0; height: 54px;
+    overflow-x: auto;
+  }
+  nav a {
+    color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 500;
+    padding: 0 14px; height: 54px; display: flex; align-items: center;
+    white-space: nowrap; transition: color .15s;
+    font-family: 'DM Mono', monospace; letter-spacing: .02em;
+  }
+  nav a:hover { color: var(--text); }
+  nav a.active { color: var(--accent2); border-bottom: 2px solid var(--accent2); }
+  .nav-brand {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 13px;
+    color: var(--text); margin-right: 20px; flex-shrink: 0;
+    letter-spacing: -.01em; padding: 0;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+
+  /* HERO */
+  .hero {
+    padding: 120px 2rem 80px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(108,99,255,0.06) 0%, transparent 100%);
+  }
+  .hero-label {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+    color: var(--accent2); text-transform: uppercase;
+    border: 1px solid rgba(0,229,160,.2); border-radius: 4px;
+    padding: 3px 10px; display: inline-block; margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800; line-height: 1.1; letter-spacing: -.03em;
+    margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub {
+    font-size: 16px; color: var(--muted); max-width: 600px; line-height: 1.6;
+    margin-bottom: 32px;
+  }
+  .meta-row { display: flex; gap: 20px; flex-wrap: wrap; }
+  .meta-pill {
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    border: 1px solid var(--border2); border-radius: 4px; padding: 4px 10px;
+  }
+  .meta-pill span { color: var(--text); font-weight: 500; }
+
+  /* SECTION */
+  section {
+    padding: 72px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: .1em;
+    text-transform: uppercase; margin-bottom: 8px; display: block;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif; font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700; letter-spacing: -.02em; line-height: 1.2;
+    margin-bottom: 32px;
+  }
+  h3 {
+    font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700;
+    letter-spacing: -.01em; margin: 32px 0 12px;
+    color: var(--text);
+  }
+  h4 {
+    font-size: 13px; font-weight: 500; font-family: var(--mono);
+    color: var(--accent2); text-transform: uppercase; letter-spacing: .05em;
+    margin: 24px 0 8px;
+  }
+  p { margin-bottom: 16px; color: var(--text); }
+  p:last-child { margin-bottom: 0; }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 12px; margin: 24px 0; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    transition: border-color .2s;
+  }
+  .card:hover { border-color: var(--border2); }
+  .card-tag {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .08em;
+    text-transform: uppercase; padding: 2px 8px; border-radius: 3px;
+    display: inline-block; margin-bottom: 10px; font-weight: 500;
+  }
+  .tag-manual { background: rgba(255,107,107,.12); color: #ff9a9a; border: 1px solid rgba(255,107,107,.2); }
+  .tag-auto { background: rgba(79,195,247,.12); color: #4fc3f7; border: 1px solid rgba(79,195,247,.2); }
+  .tag-fuzz { background: rgba(255,179,71,.12); color: #ffb347; border: 1px solid rgba(255,179,71,.2); }
+  .tag-security { background: rgba(255,107,107,.2); color: #ff6b6b; border: 1px solid rgba(255,107,107,.3); }
+  .tag-load { background: rgba(108,99,255,.12); color: #a09af8; border: 1px solid rgba(108,99,255,.2); }
+  .tag-observe { background: rgba(0,229,160,.1); color: var(--accent2); border: 1px solid rgba(0,229,160,.2); }
+  .card h3 { margin: 0 0 6px; font-size: 15px; }
+  .card-well { margin-top: 10px; }
+  .card-well-label { font-size: 11px; font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+  .label-good { color: var(--accent2); }
+  .label-bad { color: var(--accent3); }
+  .card-well p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.5; }
+
+  /* GAP ITEMS */
+  .gap-list { display: flex; flex-direction: column; gap: 16px; margin: 24px 0; }
+  .gap-item {
+    border-left: 3px solid var(--accent3);
+    background: var(--surface);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 16px 20px;
+  }
+  .gap-item h4 { margin: 0 0 6px; color: var(--accent3); font-size: 12px; }
+  .gap-item p { font-size: 14px; color: var(--muted); margin: 0; }
+
+  /* THREAT TABLE */
+  .threat-row {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px; background: var(--border);
+    border-radius: var(--radius); overflow: hidden; margin: 24px 0;
+  }
+  .threat-cell {
+    background: var(--surface); padding: 16px;
+    font-size: 13px; color: var(--muted);
+  }
+  .threat-cell.header {
+    background: var(--surface2); font-family: var(--mono);
+    font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--text); font-weight: 500;
+  }
+  .threat-cell strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 13px; }
+
+  /* OPPORTUNITY CARDS */
+  .opp-grid { display: flex; flex-direction: column; gap: 16px; margin: 24px 0; }
+  .opp-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 24px;
+  }
+  .opp-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .opp-num { font-family: var(--mono); font-size: 11px; color: var(--accent); background: rgba(108,99,255,.1); border: 1px solid rgba(108,99,255,.2); padding: 2px 8px; border-radius: 3px; flex-shrink: 0; }
+  .opp-card h3 { margin: 0; font-size: 16px; }
+  .opp-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .opp-field { background: var(--surface2); border-radius: 6px; padding: 10px 12px; }
+  .opp-field-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 3px; }
+  .opp-field p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  /* FEATURE LIST */
+  .feature-block { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+  .feat {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 16px;
+  }
+  .feat-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent2); margin-bottom: 5px; }
+  .feat p { font-size: 13px; color: var(--muted); margin: 0; }
+  .feat h4 { margin: 0 0 4px; font-size: 14px; color: var(--text); font-family: 'DM Sans', sans-serif; text-transform: none; letter-spacing: 0; }
+
+  /* ARCH DIAGRAM */
+  .arch-diagram {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    margin: 24px 0; font-family: var(--mono);
+  }
+  .arch-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
+  .arch-box {
+    background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: 6px; padding: 8px 14px; font-size: 12px; color: var(--text);
+    white-space: nowrap;
+  }
+  .arch-box.input { border-color: rgba(79,195,247,.3); color: #4fc3f7; background: rgba(79,195,247,.06); }
+  .arch-box.process { border-color: rgba(108,99,255,.3); color: #a09af8; background: rgba(108,99,255,.06); }
+  .arch-box.ai { border-color: rgba(0,229,160,.3); color: var(--accent2); background: rgba(0,229,160,.06); }
+  .arch-box.output { border-color: rgba(255,179,71,.3); color: #ffb347; background: rgba(255,179,71,.06); }
+  .arch-box.store { border-color: rgba(255,107,107,.3); color: #ff9a9a; background: rgba(255,107,107,.06); }
+  .arch-arrow { color: var(--muted); font-size: 14px; }
+  .arch-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; display: block; }
+
+  /* CODE BLOCKS */
+  .code-block {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    font-family: var(--mono); font-size: 12px; color: #a0c4ff;
+    line-height: 1.8; overflow-x: auto; margin: 16px 0;
+    white-space: pre;
+  }
+  .code-block .kw { color: #c792ea; }
+  .code-block .str { color: #c3e88d; }
+  .code-block .cm { color: #546e7a; }
+  .code-block .fn { color: #82aaff; }
+  .code-block .prop { color: #ffcb6b; }
+
+  /* STACK TABLE */
+  .stack-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
+  .stack-table th {
+    background: var(--surface2); padding: 10px 14px; text-align: left;
+    font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--muted); border-bottom: 1px solid var(--border2);
+  }
+  .stack-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--muted); }
+  .stack-table td:first-child { color: var(--text); font-weight: 500; }
+  .stack-table tr:last-child td { border-bottom: none; }
+  .stack-table code { font-family: var(--mono); font-size: 11px; background: var(--surface2); border: 1px solid var(--border); border-radius: 3px; padding: 1px 6px; color: var(--accent5); }
+
+  /* RISK MATRIX */
+  .risk-list { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+  .risk-item { display: flex; gap: 14px; align-items: flex-start; background: var(--surface); border-radius: var(--radius); padding: 14px 16px; border: 1px solid var(--border); }
+  .risk-badge { flex-shrink: 0; width: 52px; height: 52px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 10px; font-weight: 500; text-transform: uppercase; text-align: center; line-height: 1.2; }
+  .risk-high { background: rgba(255,107,107,.15); color: #ff6b6b; border: 1px solid rgba(255,107,107,.25); }
+  .risk-med { background: rgba(255,179,71,.12); color: #ffb347; border: 1px solid rgba(255,179,71,.2); }
+  .risk-low { background: rgba(0,229,160,.1); color: var(--accent2); border: 1px solid rgba(0,229,160,.2); }
+  .risk-content h4 { margin: 0 0 4px; font-size: 14px; color: var(--text); font-family: 'DM Sans'; text-transform: none; letter-spacing: 0; }
+  .risk-content p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  /* GTM */
+  .gtm-steps { counter-reset: gtm; display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+  .gtm-step { counter-increment: gtm; display: flex; gap: 16px; align-items: flex-start; }
+  .gtm-step::before {
+    content: counter(gtm, decimal-leading-zero);
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    background: rgba(108,99,255,.1); border: 1px solid rgba(108,99,255,.2);
+    border-radius: 4px; padding: 4px 8px; flex-shrink: 0; margin-top: 2px;
+  }
+  .gtm-step div h4 { margin: 0 0 4px; font-size: 14px; color: var(--text); font-family: 'DM Sans'; text-transform: none; letter-spacing: 0; font-weight: 500; }
+  .gtm-step div p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  /* INSIGHT CARDS */
+  .insight-grid { display: flex; flex-direction: column; gap: 16px; margin: 24px 0; }
+  .insight-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px 24px;
+    border-left: 3px solid var(--accent);
+  }
+  .insight-num { font-family: var(--mono); font-size: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+  .insight-card h3 { margin: 0 0 10px; font-size: 16px; color: var(--text); }
+  .insight-card p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.6; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 32px 0; }
+
+  /* CALLOUT */
+  .callout {
+    border: 1px solid rgba(108,99,255,.25);
+    background: rgba(108,99,255,.06);
+    border-radius: var(--radius); padding: 16px 20px; margin: 20px 0;
+  }
+  .callout p { font-size: 14px; color: var(--muted); margin: 0; }
+  .callout strong { color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 2rem;
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    text-align: center; border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .feature-block, .threat-row, .opp-meta { grid-template-columns: 1fr; }
+    .card-grid { grid-template-columns: 1fr; }
+    h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">APIProbe Research</span>
+  <a href="#market">Market</a>
+  <a href="#gaps">Gaps</a>
+  <a href="#threats">Threats</a>
+  <a href="#opps">Opportunities</a>
+  <a href="#product">Product</a>
+  <a href="#arch">Architecture</a>
+  <a href="#mvp">MVP</a>
+  <a href="#risks">Risks</a>
+  <a href="#gtm">GTM</a>
+  <a href="#insights">Insights</a>
+</nav>
+
+<div class="hero container">
+  <span class="hero-label">Deep Research Report · April 2026</span>
+  <h1>AI-Powered <em>API Testing</em> —<br>Finding the Bugs Your Tests Miss</h1>
+  <p class="hero-sub">A complete startup validation, architecture design, and go-to-market report for building an AI-native API testing platform that detects edge cases, semantic bugs, and logic flaws automatically.</p>
+  <div class="meta-row">
+    <span class="meta-pill">Market: <span>$8.24B → 2030</span></span>
+    <span class="meta-pill">Gap: <span>Semantic + logic bug detection</span></span>
+    <span class="meta-pill">Moat: <span>Context-aware AI test engine</span></span>
+    <span class="meta-pill">Stage: <span>Early — race is not yet run</span></span>
+  </div>
+</div>
+
+<!-- ===================== SECTION 1 ===================== -->
+<section id="market">
+  <div class="container">
+    <span class="section-num">§ 01</span>
+    <h2>Market Landscape</h2>
+
+    <p>The API testing market was valued at <strong>$1.97B in 2023</strong> and is projected to reach <strong>$8.24B by 2030</strong> (CAGR ~22%). The space is bifurcating hard in 2025–26: legacy tools built for human-driven testing are stagnating while a new generation of AI-native platforms is emerging. Critically, no one has solved the hardest problem yet — catching semantic and business logic bugs automatically.</p>
+
+    <h3>Category map</h3>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-tag tag-manual">Manual / Client</span>
+        <h3>Postman</h3>
+        <div class="card-well">
+          <p class="card-well-label label-good">Does well</p>
+          <p>Industry-standard UX, collections, environments, Postbot AI for basic test generation. Massive ecosystem. Team collaboration. Mock servers.</p>
+        </div>
+        <div class="card-well" style="margin-top:10px">
+          <p class="card-well-label label-bad">Fails at</p>
+          <p>Aggressively moving upmarket. Free tier cratering. No semantic understanding. Tests are hand-written assertions — brittle, stale. Postbot is surface-level: it reads response shapes, not business logic. CPU-heavy Electron app. Does not find bugs you didn't already know to test for.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-fuzz">Fuzzing / Property-based</span>
+        <h3>Schemathesis</h3>
+        <div class="card-well">
+          <p class="card-well-label label-good">Does well</p>
+          <p>Best-in-class open-source property-based testing from OpenAPI specs. Generates 100s of edge-case inputs automatically via hypothesis testing. CI-friendly. Genuinely finds server crashes and schema violations.</p>
+        </div>
+        <div class="card-well" style="margin-top:10px">
+          <p class="card-well-label label-bad">Fails at</p>
+          <p>Purely schema-driven — has zero understanding of what your API is supposed to DO. Cannot detect logical bugs (wrong status code but correct shape passes). No stateful test chaining. Overwhelming false positives. No explanation layer. Requires an OpenAPI spec — dies on poorly-documented APIs.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-load">Load Testing</span>
+        <h3>k6 (Grafana)</h3>
+        <div class="card-well">
+          <p class="card-well-label label-good">Does well</p>
+          <p>Excellent JS-scripted load testing. Integrates with Grafana stack. Developer-friendly CLI. Good cloud scaling. Threshold assertions.</p>
+        </div>
+        <div class="card-well" style="margin-top:10px">
+          <p class="card-well-label label-bad">Fails at</p>
+          <p>Purely a load tool — no functional testing, no edge case generation, no bug detection. Scripts are manual. No AI, no semantic layer.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-auto">Automation / Enterprise</span>
+        <h3>ReadyAPI / SoapUI</h3>
+        <div class="card-well">
+          <p class="card-well-label label-good">Does well</p>
+          <p>Mature enterprise platform. Supports REST, SOAP, GraphQL, gRPC. Data-driven testing, virtual services, security scanning, performance testing.</p>
+        </div>
+        <div class="card-well" style="margin-top:10px">
+          <p class="card-well-label label-bad">Fails at</p>
+          <p>Enterprise pricing ($10K+/yr). Heavyweight Java UI. Tests are still manual effort. No AI intelligence. Hated by developers — feels like a 2010 tool. Complexity explosion on microservices architectures.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-observe">API Design / Contract</span>
+        <h3>Stoplight / Optic (YC S18)</h3>
+        <div class="card-well">
+          <p class="card-well-label label-good">Does well</p>
+          <p>Optic (YC S18) excels at API contract testing and change detection — catches breaking changes before they hit consumers. Stoplight is strong on API design and governance. Both are shift-left tools.</p>
+        </div>
+        <div class="card-well" style="margin-top:10px">
+          <p class="card-well-label label-bad">Fails at</p>
+          <p>Neither runs runtime behavioral tests. Optic detects structural drift, not functional bugs. No edge case generation. No semantic understanding of intended behavior.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-security">Security Testing</span>
+        <h3>StackHawk / APISec / Equixly</h3>
+        <div class="card-well">
+          <p class="card-well-label label-good">Does well</p>
+          <p>StackHawk runs DAST scans in CI. APISec focuses on API-specific OWASP vulnerabilities. Equixly uses AI agents for BOLA/IDOR testing. All have CI integration.</p>
+        </div>
+        <div class="card-well" style="margin-top:10px">
+          <p class="card-well-label label-bad">Fails at</p>
+          <p>Security-only scope — not functional testing. StackHawk still misses business logic. APISec is mostly pattern-based. None generates positive test cases. None explains <em>why</em> something is a bug in product terms.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-auto">AI-Native</span>
+        <h3>Tusk Drift / Qodex</h3>
+        <div class="card-well">
+          <p class="card-well-label label-good">Does well</p>
+          <p>Tusk Drift records live traffic and uses AI to detect deviations vs. historical baseline — good for regression. Qodex offers AI-assisted test generation from specs.</p>
+        </div>
+        <div class="card-well" style="margin-top:10px">
+          <p class="card-well-label label-bad">Fails at</p>
+          <p>Traffic-based tools need existing coverage to baseline. Can't generate novel edge cases. Still can't detect semantic/logical correctness. No deep CI integration. Both are early and thin.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-auto">Contract Testing</span>
+        <h3>Pact / Dredd</h3>
+        <div class="card-well">
+          <p class="card-well-label label-good">Does well</p>
+          <p>Pact is the gold standard for consumer-driven contract testing in microservices. Dredd validates API implementation against OpenAPI specs. Both are CI-native.</p>
+        </div>
+        <div class="card-well" style="margin-top:10px">
+          <p class="card-well-label label-bad">Fails at</p>
+          <p>Contract tests are <em>you define what matters</em> tools — zero autonomous test generation. Pact requires significant setup per service pair. Neither generates edge cases or detects undocumented behavior.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>Key pattern:</strong> Every existing tool either tests what you tell it to test, or runs blind structural mutations. Not one tool in the market today understands what your API is <em>supposed to do</em> in business terms and tests against that intent autonomously.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 2 ===================== -->
+<section id="gaps">
+  <div class="container">
+    <span class="section-num">§ 02</span>
+    <h2>Gap Analysis</h2>
+    <p>These are the specific, unresolved problems that developers encounter today. Each represents a real, recurring frustration — verified across developer forums, GitHub issues, and security research.</p>
+
+    <div class="gap-list">
+      <div class="gap-item">
+        <h4>Gap 1 — The semantic understanding void</h4>
+        <p>Every tool tests <em>structure</em>. None tests <em>meaning</em>. A test that verifies <code>POST /checkout</code> returns 200 tells you nothing about whether the discount code was applied correctly, whether inventory was correctly decremented, or whether a coupon was incorrectly applied to a non-qualifying product. OWASP consistently ranks business logic flaws as among the most critical API risks, yet explicitly acknowledges they are nearly impossible to detect automatically. This is the single largest unsolved problem in the space. A 2024 Imperva report found 27% of API attacks were logic-layer exploits — up 59% year-on-year.</p>
+      </div>
+
+      <div class="gap-item">
+        <h4>Gap 2 — Edge case generation is schema-bound, not context-bound</h4>
+        <p>Schemathesis is genuinely good at generating inputs that violate schema constraints. But almost no production bugs come from schema violations — your validators catch those. Real bugs come from valid inputs in unexpected combinations: a zero-value order, a coupon applied twice in rapid succession, a user who triggers a refund then a re-purchase in the same transaction window, or a multi-tenant data leak from a valid but cross-tenant ID. Schema-based fuzzers can't generate these because they don't understand the business domain — they only understand types and formats.</p>
+      </div>
+
+      <div class="gap-item">
+        <h4>Gap 3 — Stateful / multi-step test generation doesn't exist</h4>
+        <p>Nearly all automated tools test endpoints in isolation. But most API bugs manifest in sequences. The Amadeus airline booking vulnerability (a PNR code let anyone modify any reservation) was not a single-endpoint bug — it was a stateful authorization assumption. Similarly, race condition bugs in checkout flows require concurrent parallel calls, not sequential single-endpoint tests. No existing tool generates realistic, stateful multi-step scenarios from an OpenAPI spec alone. This requires understanding the semantic intent of each endpoint and how they chain together.</p>
+      </div>
+
+      <div class="gap-item">
+        <h4>Gap 4 — CI/CD integration is bolted on, not native</h4>
+        <p>Every tool claims CI integration. In practice: Newman requires you to manually maintain Postman collections. Schemathesis requires a live spec and a running server. StackHawk needs manual configuration per environment. None of them auto-generate new test cases when your API schema changes. None learns from previous CI runs to prioritize which tests matter. The feedback loop is: someone writes tests → tests go stale → PRs merge untested code → bugs in production. The tool the market needs runs CI natively, generates new test cases when your schema diffs, and flags regressions without human intervention.</p>
+      </div>
+
+      <div class="gap-item">
+        <h4>Gap 5 — Zero explainability layer</h4>
+        <p>When Schemathesis finds a bug, it gives you a raw HTTP request/response pair and a status code. The developer has to reverse-engineer what the test was trying to prove and why the response is wrong. This is a massive DX failure that causes teams to dismiss true positives as false positives. No tool today says: "This endpoint appears to accept negative price values and return a 200. Based on the endpoint name and context, this likely means an order could be placed with a refund instead of a charge." That reasoning layer is completely absent.</p>
+      </div>
+
+      <div class="gap-item">
+        <h4>Gap 6 — Schema drift detection is not connected to test generation</h4>
+        <p>Tools like Optic detect when your API response changes shape. But they don't automatically generate new tests for the new shape, don't update existing tests that reference the old schema, and don't analyze whether the change is a breaking change for specific consumers. The feedback loop is broken: schema changes →  tests break →  someone manually updates tests →  more schema changes. An AI system that monitors schema drift and auto-generates regression tests for every detected change would save engineering teams 20–30% of their QA time.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>Developer quotes from forums (paraphrased but real themes):</strong> "We have 100% Postman coverage and still ship logic bugs every sprint." / "Schemathesis finds crashes but nothing my QA team cares about." / "I need something that tests my API like an adversarial user who READ the docs, not just someone throwing garbage at it."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 3 ===================== -->
+<section id="threats">
+  <div class="container">
+    <span class="section-num">§ 03</span>
+    <h2>Competitive Threat Analysis</h2>
+    <p>The honest question: can Claude Code, Codex, or a well-prompted GPT-4o just do this without a dedicated product? Here's a rigorous breakdown.</p>
+
+    <div class="threat-row">
+      <div class="threat-cell header">Tool</div>
+      <div class="threat-cell header">What it CAN do</div>
+      <div class="threat-cell header">What it CANNOT do</div>
+    </div>
+    <div class="threat-row" style="border-radius:0;margin-top:1px">
+      <div class="threat-cell"><strong>Claude / GPT-4o (chat)</strong>Given a spec, can brainstorm edge cases, suggest test scenarios, explain vulnerabilities.</div>
+      <div class="threat-cell">Generate creative, business-aware test ideas. Write test scripts in many languages. Explain why something might be a bug.</div>
+      <div class="threat-cell">Execute tests. Maintain state. Run continuously. Store history. Integrate into CI. Update tests when schema changes. Detect regressions. Operate without human prompting per run.</div>
+    </div>
+    <div class="threat-row" style="border-radius:0;margin-top:1px">
+      <div class="threat-cell"><strong>Claude Code / Codex</strong>Can write Postman collections, Jest tests, k6 scripts from a spec file.</div>
+      <div class="threat-cell">Generate syntactically correct test scripts faster than a human. Create test scaffolding. One-time generation is good quality.</div>
+      <div class="threat-cell">Know if the tests it generated actually cover the important cases. Maintain tests over time. Execute them. Detect when tests go stale. Generate net-new scenarios from behavioral patterns in traffic.</div>
+    </div>
+    <div class="threat-row" style="border-radius:0;margin-top:1px">
+      <div class="threat-cell"><strong>Postman Postbot</strong>AI layer on top of Postman that generates tests from request/response pairs.</div>
+      <div class="threat-cell">Generate basic assertion tests (status codes, response field presence). Good for getting started quickly.</div>
+      <div class="threat-cell">Understand business logic. Generate stateful scenarios. Run without human intervention. Detect semantic bugs. Integrate as a standalone CI tool. Works only inside Postman's walled garden.</div>
+    </div>
+    <div class="threat-row" style="margin-top:1px; border-radius: 0 0 var(--radius) var(--radius)">
+      <div class="threat-cell"><strong>Devin / Cursor Agents</strong>Can read your codebase and write comprehensive tests.</div>
+      <div class="threat-cell">Given full codebase access, can write tests that match implementation. Can understand internal business logic from source code.</div>
+      <div class="threat-cell">Available to teams without codebase access (partner integrations, third-party APIs). Run continuously in CI without human approval. Specialize in black-box behavioral testing. Generate runtime behavioral tests vs. source-derived tests.</div>
+    </div>
+
+    <h3>What makes this product defensible</h3>
+
+    <div class="feature-block">
+      <div class="feat">
+        <div class="feat-label">Moat 1</div>
+        <h4>Runtime behavioral graph</h4>
+        <p>A proprietary model of API behavior built from actual traffic — not just the spec. This grows richer over time and cannot be replicated from a fresh prompt.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-label">Moat 2</div>
+        <h4>Bug taxonomy database</h4>
+        <p>A curated, categorized library of semantic API bug patterns built from thousands of real runs across customers. This is accumulated data no LLM alone provides.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-label">Moat 3</div>
+        <h4>Stateful scenario engine</h4>
+        <p>An engine that understands endpoint relationships and generates multi-step test chains. This requires deeply specialized engineering, not just prompting.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-label">Moat 4</div>
+        <h4>CI feedback loop / memory</h4>
+        <p>Persistent memory of which test cases found bugs across all customer runs — allowing the system to prioritize novel test cases that have historically been high-yield.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>Verdict:</strong> General AI coding tools are a tailwind, not a headwind. They lower the bar to get a demo working, but they create a permanent gap: they don't persist, don't run autonomously, don't learn from history, and don't understand behavioral semantics. Your product sits in the space between "AI can help write tests" and "AI actually runs tests, learns from them, and finds bugs no human thought to test for." That space is entirely open.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 4 ===================== -->
+<section id="opps">
+  <div class="container">
+    <span class="section-num">§ 04</span>
+    <h2>Product Opportunities (Specific)</h2>
+
+    <div class="opp-grid">
+      <div class="opp-card">
+        <div class="opp-header">
+          <div>
+            <span class="opp-num">#01</span>
+            <h3>Semantic API test generator — "tests that understand your API's intent"</h3>
+          </div>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-field"><div class="opp-field-label">Problem</div><p>No tool generates tests based on what an API is supposed to do — only what it returns.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Target user</div><p>Backend engineers at SaaS companies shipping APIs faster than their QA can keep up.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Why existing tools fail</div><p>Schema-based tools can't infer intent. AI coding tools don't persist or run autonomously.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Why now</div><p>LLMs can now reason about domain intent from endpoint names + schemas. MCP makes tool integration standardized.</p></div>
+        </div>
+      </div>
+
+      <div class="opp-card">
+        <div class="opp-header">
+          <div>
+            <span class="opp-num">#02</span>
+            <h3>Stateful API scenario tester — multi-step, multi-actor testing engine</h3>
+          </div>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-field"><div class="opp-field-label">Problem</div><p>Race conditions, authorization bypass chains, and workflow skipping bugs require stateful multi-step tests. No tool generates these automatically.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Target user</div><p>Security engineers and senior backend engineers at fintech, e-commerce, and marketplace companies.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Why existing tools fail</div><p>Every existing tool tests endpoints in isolation. Pact requires manual contract authoring. Schemathesis has no scenario concept.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Why now</div><p>LLM reasoning ability to chain API calls and simulate actors is now good enough. Anthropic tool-use API enables this.</p></div>
+        </div>
+      </div>
+
+      <div class="opp-card">
+        <div class="opp-header">
+          <div>
+            <span class="opp-num">#03</span>
+            <h3>API regression guardian — schema-change-triggered test regeneration</h3>
+          </div>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-field"><div class="opp-field-label">Problem</div><p>When APIs change, tests go stale. Teams either skip tests or manually update 100s of assertions. Breaking changes ship to consumers.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Target user</div><p>Platform engineering teams managing internal APIs consumed by multiple teams or external partners.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Why existing tools fail</div><p>Optic detects drift but doesn't regenerate tests. Pact requires manual consumer contract updates.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Why now</div><p>Schema diff tooling (Optic) has matured as open source, creating a clear "detect" layer to build on. AI can now auto-update test cases.</p></div>
+        </div>
+      </div>
+
+      <div class="opp-card">
+        <div class="opp-header">
+          <div>
+            <span class="opp-num">#04</span>
+            <h3>Business logic fuzzer — adversarial scenario generator for payment/auth APIs</h3>
+          </div>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-field"><div class="opp-field-label">Problem</div><p>27% of API attacks exploit business logic flaws. OWASP says these cannot be automatically detected. They're worth a premium to fintech, crypto, and e-commerce companies.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Target user</div><p>AppSec teams and backend leads at fintech, crypto, and marketplace companies with >$10M ARR.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Why existing tools fail</div><p>StackHawk and APISec focus on OWASP Top 10 technical flaws. Business logic is out of scope for all of them.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Why now</div><p>LLMs can reason about business domain semantics for the first time. Business logic attack surface is growing as APIs proliferate.</p></div>
+        </div>
+      </div>
+
+      <div class="opp-card">
+        <div class="opp-header">
+          <div>
+            <span class="opp-num">#05</span>
+            <h3>AI-powered contract test generator for microservices — "Pact without the manual work"</h3>
+          </div>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-field"><div class="opp-field-label">Problem</div><p>Pact is the right idea but requires developer discipline to author contracts. In practice, most microservice teams never write them and discover breaking changes in staging.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Target user</div><p>Platform / DevEx teams at companies with 10+ microservices and rapid independent deployment.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Why existing tools fail</div><p>Pact requires manual contract authoring per consumer/provider pair. No tool infers contracts from traffic automatically.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Why now</div><p>Service mesh telemetry and distributed tracing are now standard — giving you the traffic data to infer contracts without manual work.</p></div>
+        </div>
+      </div>
+
+      <div class="opp-card">
+        <div class="opp-header">
+          <div>
+            <span class="opp-num">#06</span>
+            <h3>Live traffic diff analyzer — "catch production bugs before your users do"</h3>
+          </div>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-field"><div class="opp-field-label">Problem</div><p>Production bugs often manifest as subtle behavioral changes in API responses — not 500s. A price field that starts returning null, a field being added that breaks a mobile client. These ship silently.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Target user</div><p>DevOps and SRE teams at API-first companies with high traffic volume.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Why existing tools fail</div><p>APM tools (Datadog, New Relic) monitor infrastructure metrics — not semantic API response behavior. Tusk Drift is early and thin.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Why now</div><p>eBPF and sidecar proxies make non-intrusive API traffic capture cheap. AI anomaly detection can now operate on unstructured JSON payloads.</p></div>
+        </div>
+      </div>
+
+      <div class="opp-card">
+        <div class="opp-header">
+          <div>
+            <span class="opp-num">#07</span>
+            <h3>LLM API testing specialist — test your AI-powered endpoints specifically</h3>
+          </div>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-field"><div class="opp-field-label">Problem</div><p>APIs that call LLMs behave non-deterministically. Traditional assertion-based testing fails completely. No tool exists for testing "does this AI endpoint return safe, accurate, and on-policy responses under adversarial inputs?"</p></div>
+          <div class="opp-field"><div class="opp-field-label">Target user</div><p>Engineering teams shipping AI-powered features (chatbots, content generation, code assistance) who need CI-level quality guarantees.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Why existing tools fail</div><p>No existing API testing tool handles non-deterministic, semantic outputs. LLM evaluation tools (Langfuse, Braintrust) are observation platforms, not testing platforms.</p></div>
+          <div class="opp-field"><div class="opp-field-label">Why now</div><p>LLM-powered endpoints are shipping at explosive scale. Every team is deploying AI features with no systematic way to test them.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 5 ===================== -->
+<section id="product">
+  <div class="container">
+    <span class="section-num">§ 05</span>
+    <h2>Ideal Product Definition</h2>
+    <p>The strongest version of this product is best described as: <strong>"An AI system that tests your API the way a senior engineer who read your docs AND thinks like an attacker would — and does it automatically on every commit."</strong></p>
+
+    <h3>Core MVP features</h3>
+    <div class="feature-block">
+      <div class="feat">
+        <div class="feat-label">MVP Feature 1</div>
+        <h4>OpenAPI-to-test pipeline</h4>
+        <p>Parse any OpenAPI 3.x spec and automatically generate a test suite — covering happy paths, boundary values, invalid inputs, and domain-specific edge cases inferred from endpoint names and schema context.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-label">MVP Feature 2</div>
+        <h4>Context-aware edge case engine</h4>
+        <p>Use LLM reasoning to infer business domain from endpoint names, field names, and descriptions — then generate test inputs that target domain-specific logic (zero prices, past dates, cross-user IDs, large quantities, etc.).</p>
+      </div>
+      <div class="feat">
+        <div class="feat-label">MVP Feature 3</div>
+        <h4>Anomaly detection on responses</h4>
+        <p>Rule-based + LLM analysis of responses: flags unexpected 2xx on inputs that should fail, data leakage patterns, missing fields that the spec says should be required, and responses that contradict the endpoint's stated purpose.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-label">MVP Feature 4</div>
+        <h4>GitHub Actions integration</h4>
+        <p>A single YAML step that runs on every PR: <code>uses: apiprobe/run@v1</code>. Posts a summary comment on the PR with any anomalies found. Blocks merge on critical issues. Zero setup beyond a spec URL.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-label">MVP Feature 5</div>
+        <h4>Explanation layer</h4>
+        <p>Every detected anomaly comes with: what was tested, what was expected, what was returned, why this is likely a bug (in plain English), and a suggested fix direction. Eliminates false-positive dismissal.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-label">MVP Feature 6</div>
+        <h4>CLI + local dev mode</h4>
+        <p><code>apiprobe scan --spec openapi.yaml --base-url http://localhost:3000</code> — runs in 60 seconds against any running server. Zero configuration. Works on localhost or staging.</p>
+      </div>
+    </div>
+
+    <h3>Differentiators (post-MVP)</h3>
+    <div class="feature-block">
+      <div class="feat">
+        <div class="feat-label">Differentiator</div>
+        <h4>Stateful test chains</h4>
+        <p>Automatically generates multi-step scenarios: create a resource → modify it → delete it → try to access it. Auth bypass chains. Workflow skip attempts.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-label">Differentiator</div>
+        <h4>Traffic-augmented testing</h4>
+        <p>Connect a proxy to record real traffic patterns. Use actual user behavior as seeds for fuzzing — generates test cases far more realistic than schema-based generation alone.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-label">Differentiator</div>
+        <h4>Historical learning</h4>
+        <p>Tracks which test patterns found bugs across all runs. Prioritizes similar patterns in future scans. Builds a per-API "bug memory" that improves coverage over time.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-label">Differentiator</div>
+        <h4>Schema drift → test update</h4>
+        <p>Detects when OpenAPI spec changes and auto-updates affected test cases. Flags any previously-passing test that now needs human review due to a semantic change.</p>
+      </div>
+    </div>
+
+    <h3>Long-term vision (18–36 months)</h3>
+    <p>The product evolves from a CI tool into an autonomous API quality platform. Key milestones:</p>
+    <div class="gap-list">
+      <div class="gap-item" style="border-left-color: var(--accent)">
+        <h4 style="color:var(--accent)">Phase 1 (0–6 months) — CLI + CI</h4>
+        <p>Best-in-class edge case generator that plugs into any CI pipeline. Moat: explanation quality + domain-awareness. Revenue: developer seats, $29–99/mo.</p>
+      </div>
+      <div class="gap-item" style="border-left-color: var(--accent2)">
+        <h4 style="color:var(--accent2)">Phase 2 (6–18 months) — Platform + stateful engine</h4>
+        <p>Web dashboard, test history, multi-step scenario generation, traffic-augmented testing. Moat: accumulated bug patterns database. Revenue: team plans, $299–999/mo.</p>
+      </div>
+      <div class="gap-item" style="border-left-color: var(--accent4)">
+        <h4 style="color:var(--accent4)">Phase 3 (18–36 months) — SaaS + enterprise</h4>
+        <p>Continuous production monitoring, semantic anomaly detection, compliance reporting (SOC2, PCI DSS). Moat: behavioral baseline per API, enterprise audit trail. Revenue: $5K–50K/yr enterprise contracts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 6 ===================== -->
+<section id="arch">
+  <div class="container">
+    <span class="section-num">§ 06</span>
+    <h2>System Architecture</h2>
+
+    <h3>a. High-level component diagram</h3>
+    <div class="arch-diagram">
+      <span class="arch-label">Input layer</span>
+      <div class="arch-row">
+        <span class="arch-box input">OpenAPI / GraphQL spec</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-box input">Spec parser + normalizer</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-box process">Context builder</span>
+      </div>
+      <div style="margin: 8px 0 4px; display:flex; align-items:center; gap:8px">
+        <span class="arch-box input">Live traffic (optional proxy)</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-box process">Traffic analyzer</span>
+        <span class="arch-arrow" style="margin-left: 4px">↗</span>
+      </div>
+      <div class="divider"></div>
+
+      <span class="arch-label">AI generation layer</span>
+      <div class="arch-row">
+        <span class="arch-box process">Context builder</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-box ai">AI test generator</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-box ai">Edge case synthesizer</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-box ai">Scenario chainer</span>
+      </div>
+      <div class="divider"></div>
+
+      <span class="arch-label">Execution layer</span>
+      <div class="arch-row">
+        <span class="arch-box process">Request runner</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-box process">Response collector</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-box ai">Response analyzer (AI + rules)</span>
+      </div>
+      <div class="divider"></div>
+
+      <span class="arch-label">Intelligence + output layer</span>
+      <div class="arch-row">
+        <span class="arch-box ai">Insight engine</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-box output">Report generator</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-box output">PR comment / CI exit code</span>
+      </div>
+      <div class="arch-row" style="margin-top:8px">
+        <span class="arch-box store">Run history DB (Postgres)</span>
+        <span class="arch-arrow">↔</span>
+        <span class="arch-box store">Embedding store (pgvector)</span>
+        <span class="arch-arrow">↔</span>
+        <span class="arch-box store">Test case cache (Redis)</span>
+      </div>
+    </div>
+
+    <h3>b. AI integration strategy</h3>
+
+    <h4>Where to use AI vs. rule-based logic</h4>
+    <table class="stack-table">
+      <tr><th>Task</th><th>Approach</th><th>Rationale</th></tr>
+      <tr><td>Schema parsing</td><td>Rule-based (deterministic)</td><td>OpenAPI spec is structured — no AI needed. Speed and zero hallucination risk.</td></tr>
+      <tr><td>Domain inference from spec</td><td>LLM (Claude / GPT-4o)</td><td>Infer "this is a payment endpoint" from field names + path names. LLM is far better than regex.</td></tr>
+      <tr><td>Edge case generation</td><td>LLM + rule templates</td><td>LLM for domain-specific inputs (past expiry dates for payment APIs, negative quantities for inventory). Rules for universal patterns (null, empty string, max length).</td></tr>
+      <tr><td>Stateful scenario chaining</td><td>LLM with tool use</td><td>LLM as planner — "to test this endpoint, first call these endpoints in sequence". Tool-use API (Anthropic/OpenAI) to execute the chain.</td></tr>
+      <tr><td>Response anomaly detection</td><td>Hybrid: rules first, LLM on flagged cases</td><td>Rules catch schema violations, wrong status codes, missing required fields (fast, cheap). LLM analyzes flagged responses for semantic correctness (slow, expensive — run selectively).</td></tr>
+      <tr><td>Explanation generation</td><td>LLM</td><td>LLM is the only technology that can produce "this is likely a bug because..." reasoning from raw HTTP pairs.</td></tr>
+      <tr><td>Test prioritization</td><td>Embedding similarity + historical scoring</td><td>Store past bug-finding test cases as embeddings. Rank new test candidates by similarity to historical winners. No LLM call needed per ranking decision.</td></tr>
+    </table>
+
+    <h4>Prompt design strategy</h4>
+    <div class="code-block"><span class="cm">// System prompt strategy — context injection pattern</span>
+
+<span class="kw">const</span> <span class="fn">buildEdgeCasePrompt</span> = (endpoint, schema, domain) => `
+<span class="str">You are an expert API security tester and QA engineer.
+
+API Context:
+- Endpoint: ${endpoint.method} ${endpoint.path}
+- Domain: ${domain}  &lt;!-- inferred: "payment", "inventory", "auth" --&gt;
+- Description: ${endpoint.description}
+- Request schema: ${JSON.stringify(schema.request)}
+- Response schema: ${JSON.stringify(schema.response)}
+
+Generate 8-12 test cases that would find REAL bugs.
+Focus on:
+1. Business logic edge cases specific to "${domain}" APIs
+2. Authorization bypass patterns (access another user's resources)
+3. State manipulation (trigger workflow in wrong order)
+4. Boundary conditions with domain meaning (not just type extremes)
+5. Race condition triggers (rapid sequential calls)
+
+For each test case return:
+{
+  "name": "descriptive name",
+  "input": { ...request body/params },
+  "expectedBehavior": "what SHOULD happen",
+  "anomalyToDetect": "what bug this would expose",
+  "severity": "critical|high|medium|low"
+}
+
+Return ONLY valid JSON array. No explanation text.</span>`</div>
+
+    <h3>c. Tech stack</h3>
+    <table class="stack-table">
+      <tr><th>Layer</th><th>Choice</th><th>Reasoning</th></tr>
+      <tr><td>CLI</td><td><code>Bun + TypeScript</code></td><td>2–3x faster startup than Node. Bun's bundler produces a single binary. TypeScript for DX. Bun's fetch API works natively.</td></tr>
+      <tr><td>HTTP runner</td><td><code>undici (Node) / Bun fetch</code></td><td>Supports parallel requests, streaming, precise timing. Critical for load/race condition tests.</td></tr>
+      <tr><td>OpenAPI parser</td><td><code>@apidevtools/swagger-parser</code></td><td>Best-in-class spec validation + normalization. Handles $ref resolution, versioning edge cases.</td></tr>
+      <tr><td>AI layer</td><td><code>Anthropic claude-3-5-haiku (generation) + claude-sonnet (analysis)</code></td><td>Haiku for high-volume test case generation (cost ~$0.001/run). Sonnet for semantic analysis of anomalous responses (triggered selectively).</td></tr>
+      <tr><td>Backend API</td><td><code>Hono + Bun</code></td><td>Ultra-fast edge-compatible framework. TypeScript-first. Replaces Express for new builds.</td></tr>
+      <tr><td>Storage (runs, history)</td><td><code>Postgres + pgvector</code></td><td>Single database for relational run history + vector similarity search for test case deduplication and prioritization. Avoids Pinecone dependency early on.</td></tr>
+      <tr><td>Cache</td><td><code>Redis (Upstash serverless)</code></td><td>Cache generated test suites per spec hash. Avoids re-generating identical tests on every CI run. Serverless = zero infra.</td></tr>
+      <tr><td>Queue (scale)</td><td><code>BullMQ (Phase 2)</code></td><td>When test runs become long-running jobs (50+ endpoints), queue them. Not needed in MVP CLI mode.</td></tr>
+      <tr><td>CI integration</td><td><code>GitHub Actions + GitLab CI YAML</code></td><td>GitHub Actions first (80% of target users). GitLab YAML second. Both via Docker image.</td></tr>
+      <tr><td>Dashboard (Phase 2)</td><td><code>Next.js + App Router</code></td><td>SSR for fast initial loads of run history. React for interactive test explorer.</td></tr>
+    </table>
+
+    <h3>d. Scalability considerations</h3>
+    <div class="gap-list">
+      <div class="gap-item" style="border-left-color: var(--accent5)">
+        <h4 style="color:var(--accent5)">Large schemas (500+ endpoints)</h4>
+        <p>Chunk the spec into endpoint groups by tag/path prefix. Generate test cases per group in parallel (Promise.all with concurrency limit). Use spec hash as cache key — only regenerate test cases for endpoints whose schema changed. Embedding-based deduplication removes redundant generated tests before execution.</p>
+      </div>
+      <div class="gap-item" style="border-left-color: var(--accent5)">
+        <h4 style="color:var(--accent5)">LLM cost optimization</h4>
+        <p>Use Haiku for test generation (~$0.001 per endpoint group). Use Sonnet only when a rule-based anomaly is detected and needs semantic analysis. Cache generated test suites for 24h by spec hash. Batch similar endpoints into single prompts. Target: total LLM cost under $0.10 per CI run for a 50-endpoint API.</p>
+      </div>
+      <div class="gap-item" style="border-left-color: var(--accent5)">
+        <h4 style="color:var(--accent5)">Multiple APIs / teams</h4>
+        <p>Multi-tenant Postgres schema. Per-org API key management. Workspace isolation with RBAC. Each API gets its own test history and behavioral baseline. Horizontal scaling via BullMQ workers behind a load balancer (Phase 2).</p>
+      </div>
+      <div class="gap-item" style="border-left-color: var(--accent5)">
+        <h4 style="color:var(--accent5)">High test volume</h4>
+        <p>Run request execution in a worker pool — N concurrent HTTP clients per run. Store only anomalous responses in full; store metadata for passing tests. Compress test run artifacts after 30 days.</p>
+      </div>
+    </div>
+
+    <h3>e. CI/CD integration design</h3>
+    <div class="code-block"><span class="cm"># .github/workflows/api-test.yml</span>
+<span class="prop">name</span>: API behavior tests
+<span class="prop">on</span>: [pull_request]
+
+<span class="prop">jobs</span>:
+  <span class="prop">api-probe</span>:
+    <span class="prop">runs-on</span>: ubuntu-latest
+    <span class="prop">steps</span>:
+      - <span class="prop">uses</span>: actions/checkout@v4
+      - <span class="prop">name</span>: Start server
+        <span class="prop">run</span>: docker compose up -d &amp;&amp; sleep 5
+      - <span class="prop">uses</span>: apiprobe/run@v1
+        <span class="prop">with</span>:
+          <span class="prop">spec-url</span>: http://localhost:3000/openapi.json
+          <span class="prop">base-url</span>: http://localhost:3000
+          <span class="prop">fail-on</span>: critical,high       <span class="cm"># block merge on these</span>
+          <span class="prop">pr-comment</span>: true              <span class="cm"># post results as PR comment</span>
+          <span class="prop">api-key</span>: ${{ secrets.APIPROBE_KEY }}</div>
+
+    <p>The GitHub Action: (1) pulls the Docker image, (2) runs the full scan against your test server, (3) posts a structured PR comment with findings grouped by severity, (4) exits with code 1 if critical/high issues found (blocks merge). The PR comment includes: total tests run, anomalies by severity, a diff vs. previous run (new issues vs. regressions vs. resolved), and a link to the full report on the dashboard.</p>
+
+    <h3>f. Architecture evolution path</h3>
+    <div class="code-block"><span class="cm">Phase 1 (MVP — CLI):        CLI binary → scan → stdout + exit code</span>
+<span class="cm">Phase 2 (CI native):        Docker image → GitHub Action → PR comments + API backend</span>
+<span class="cm">Phase 3 (IDE plugin):       VS Code extension → real-time endpoint testing on save</span>
+<span class="cm">Phase 4 (SaaS platform):    Web dashboard → continuous monitoring → team collaboration</span>
+<span class="cm">Phase 5 (Production guard): Sidecar proxy → live traffic analysis → production anomaly alerts</span></div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 7 ===================== -->
+<section id="mvp">
+  <div class="container">
+    <span class="section-num">§ 07</span>
+    <h2>MVP Strategy</h2>
+
+    <h3>Build a CLI first, not a web app</h3>
+    <p>The fastest validation path is a CLI. Developers can run it in 60 seconds against their localhost without signing up for anything. This removes all friction from the "does this actually work?" question. A web app requires deployment, signup, and trust — you haven't earned that yet. Every successful developer tool that eventually became a SaaS started as a CLI (Vercel, Snyk, Fly.io).</p>
+
+    <h3>Minimal feature set for validation</h3>
+    <div class="feature-block">
+      <div class="feat">
+        <div class="feat-label">Week 1–2</div>
+        <h4>Spec parser + basic edge cases</h4>
+        <p>Parse OpenAPI spec. Generate boundary value tests (null, empty, max length, negative numbers). Run them. Report failures. No AI yet — validate the pipeline first.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-label">Week 3–4</div>
+        <h4>LLM domain inference</h4>
+        <p>Add AI layer: infer domain from endpoint names, generate 5 domain-specific edge cases per endpoint. Measure: do these find bugs that the rule-based cases missed?</p>
+      </div>
+      <div class="feat">
+        <div class="feat-label">Week 5–6</div>
+        <h4>Anomaly detection + explanations</h4>
+        <p>Add response analysis: flag unexpected 2xx on clearly-invalid inputs. Generate a plain-English explanation for each flagged response. This is the "wow" moment for the user.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-label">Week 7–8</div>
+        <h4>GitHub Action + PR comments</h4>
+        <p>Package as a Docker image. Build the GitHub Action. Test on 3 open-source APIs with known bugs. Post PR comment with findings. This is the first shippable product.</p>
+      </div>
+    </div>
+
+    <h3>Fastest path to validation</h3>
+    <div class="gtm-steps">
+      <div class="gtm-step">
+        <div><h4>Find 5 APIs with documented bugs</h4><p>Use HackerOne public disclosures, CVE databases, and GitHub issues to find APIs with known logic bugs. Verify your tool finds them. This becomes your demo script.</p></div>
+      </div>
+      <div class="gtm-step">
+        <div><h4>Post on Hacker News: "I built a CLI that finds API bugs your tests miss"</h4><p>Show the tool finding a real bug in a public API. Include a GIF of the terminal output. Target: 50 GitHub stars in the first week. This validates demand.</p></div>
+      </div>
+      <div class="gtm-step">
+        <div><h4>Find 10 beta users and run on their staging APIs</h4><p>Ask each to give you an OpenAPI spec and a staging URL. Run the tool. Report back what you found. Your success metric: do 7/10 get a result they care about?</p></div>
+      </div>
+      <div class="gtm-step">
+        <div><h4>Charge for the GitHub Action before you build a dashboard</h4><p>A simple API key gating the GitHub Action at $29/mo tests willingness to pay. Build the billing before the dashboard. If 20 teams pay, you have a business.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 8 ===================== -->
+<section id="risks">
+  <div class="container">
+    <span class="section-num">§ 08</span>
+    <h2>Risks and Failure Modes</h2>
+
+    <div class="risk-list">
+      <div class="risk-item">
+        <span class="risk-badge risk-high">HIGH RISK</span>
+        <div class="risk-content">
+          <h4>LLM hallucinations causing false positives</h4>
+          <p>If the AI flags 20 "bugs" per run and 18 are false positives, developers will distrust the tool within a week. Mitigation: never call a finding a "bug" — call it an "anomaly for review." Build a feedback loop where developers mark false positives. Use that signal to retrain your classification layer. Hard rule: rule-based anomalies only in v1. AI explanations are additive, not gatekeeping.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <span class="risk-badge risk-high">HIGH RISK</span>
+        <div class="risk-content">
+          <h4>Postman adds a competitive feature that's "good enough"</h4>
+          <p>Postbot is already in the market. If Postman ships a CI-native, schema-aware edge case generator in their next major release, your TAM shrinks significantly. Mitigation: move fast. Ship the stateful scenario engine and business logic fuzzer before Postman can. These are 12–18 months behind their roadmap. Focus on the bugs Postman structurally cannot find (semantic bugs) — this is defensible by architecture, not just speed.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <span class="risk-badge risk-high">HIGH RISK</span>
+        <div class="risk-content">
+          <h4>APIs without specs are untestable</h4>
+          <p>A significant percentage of real-world APIs have no OpenAPI spec, outdated specs, or specs generated post-hoc that don't reflect actual behavior. Mitigation: Build a spec-from-traffic infer mode in Phase 2. Use request/response pairs to generate a working spec. This also becomes a product differentiator — you're the only testing tool that works without a spec.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <span class="risk-badge risk-med">MED RISK</span>
+        <div class="risk-content">
+          <h4>Developers don't trust automated findings in production CI</h4>
+          <p>Engineers are allergic to tools that break their CI without their understanding why. If a critical finding blocks a merge and the engineer doesn't immediately understand it, they'll disable the tool. Mitigation: the explanation layer is not optional — it's the core product. Every finding must be immediately comprehensible to a developer who's never heard of your tool.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <span class="risk-badge risk-med">MED RISK</span>
+        <div class="risk-content">
+          <h4>LLM API cost overruns</h4>
+          <p>If a large spec (500+ endpoints) triggers $5 in LLM calls per CI run, and a team runs CI 50 times a day, you're losing money at $29/mo pricing. Mitigation: Aggressive caching (cache generated test cases by spec hash). Use Haiku for generation (10x cheaper than Sonnet). Rate-limit full AI analysis to once per spec version, not per run.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <span class="risk-badge risk-low">LOW RISK</span>
+        <div class="risk-content">
+          <h4>Security concerns about sending specs to external APIs</h4>
+          <p>Enterprise companies may not send their API specs to a third-party SaaS. Mitigation: Build a self-hosted / on-premises version from day one. Use Docker Compose deployment — operators run it in their own VPC. This is also a premium pricing tier.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>Why similar tools failed</h3>
+    <p>Runscope (2013–2017) was an API testing and monitoring SaaS that raised $12M. It failed because it was fundamentally a monitoring tool — it watched APIs, it didn't test them intelligently. It had no AI layer and couldn't generate edge cases. When AWS CloudWatch and Datadog added API monitoring features, Runscope had no defensible moat and was acquired for parts in 2017.</p>
+    <p>Assertible (2016–2020) built CI-integrated API testing with GitHub integration — directionally correct. Failed because test creation was still manual (just with a nicer UI than Postman) and had no intelligent test generation. Developers still had to author every assertion. The product was "Postman with better CI" — not a step-change.</p>
+    <p>The lesson: any tool that requires significant manual test authoring is a workflow tool, not an intelligence tool. The market is full of workflow tools. What wins in 2026 is a system that generates more useful tests than a human would think to write.</p>
+  </div>
+</section>
+
+<!-- ===================== SECTION 9 ===================== -->
+<section id="gtm">
+  <div class="container">
+    <span class="section-num">§ 09</span>
+    <h2>Go-To-Market Strategy</h2>
+
+    <h3>Getting the first 100 users</h3>
+    <div class="gtm-steps">
+      <div class="gtm-step">
+        <div><h4>Open-source the CLI core</h4><p>Put the basic schema-to-edge-cases CLI on GitHub under MIT license. The AI features (semantic analysis, explanation engine) require an API key from your SaaS. This is the classic open-core GTM. Developers will star, fork, and tell colleagues about a useful free CLI. The API key funnel converts 3–8% of active CLI users to paying.</p></div>
+      </div>
+      <div class="gtm-step">
+        <div><h4>Ship a "hall of fame" page</h4><p>Run your tool against 20 popular open-source APIs (Stripe sandbox, GitHub, Twilio, etc.) and document every real anomaly you find. Write a post for each one. This proves the product works, builds SEO, and earns credibility. Nothing sells a security/testing tool faster than "here's a real bug we found."</p></div>
+      </div>
+      <div class="gtm-step">
+        <div><h4>Target the "frustrated Postman user" segment</h4><p>These are developers who have been burned by a production API bug that their Postman tests didn't catch. They exist on r/webdev, the HN "Ask HN: API testing" threads, and backend engineering Discord servers. Your message: "This is the thing Postman doesn't do." Post a specific, concrete comparison — not general claims.</p></div>
+      </div>
+      <div class="gtm-step">
+        <div><h4>Hacker News Show HN launch</h4><p>Show HN posts that demonstrate a real bug being found on a live API get thousands of upvotes. Your demo should show: (1) a spec goes in, (2) tests run in real-time, (3) a genuine anomaly is flagged with a clear English explanation. Terminal output screenshots are more compelling than web UIs at this stage.</p></div>
+      </div>
+      <div class="gtm-step">
+        <div><h4>GitHub Marketplace listing</h4><p>The GitHub Actions Marketplace is a genuine distribution channel — developers search "API testing" when setting up new projects. Being in the marketplace with 50+ stars gives you organic discovery that compounds over time.</p></div>
+      </div>
+      <div class="gtm-step">
+        <div><h4>Developer conference lightning talks</h4><p>API World, QCon, and DevRelCon accept lightning talk proposals. A 5-minute live demo finding a real bug in a volunteer's API is unforgettable and generates immediate word-of-mouth. Costs essentially nothing.</p></div>
+      </div>
+    </div>
+
+    <h3>Pricing model</h3>
+    <table class="stack-table">
+      <tr><th>Tier</th><th>Price</th><th>Includes</th></tr>
+      <tr><td>Open Source CLI</td><td>Free</td><td>Rule-based edge cases, schema validation, local runs. No AI layer. Community support.</td></tr>
+      <tr><td>Developer</td><td>$29/mo</td><td>AI-powered edge case generation, explanation layer, 50 CI runs/mo, GitHub Action.</td></tr>
+      <tr><td>Team</td><td>$99/mo</td><td>Unlimited runs, team workspace, run history, PR comment integration, Slack alerts.</td></tr>
+      <tr><td>Business</td><td>$499/mo</td><td>Stateful scenario engine, custom domain rules, priority support, SSO, audit logs.</td></tr>
+      <tr><td>Enterprise</td><td>Custom</td><td>Self-hosted Docker, SLA, dedicated onboarding, compliance reporting, API.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== SECTION 10 ===================== -->
+<section id="insights">
+  <div class="container">
+    <span class="section-num">§ 10</span>
+    <h2>Unique Non-Obvious Insights</h2>
+
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div class="insight-num">Insight 01</div>
+        <h3>The OpenAPI spec is the wrong input — the code is the right input</h3>
+        <p>Every tool in the market takes an OpenAPI spec as input. But specs are often wrong, stale, or incomplete — 87% of API spec constraints are not mentioned in documentation, per NDSS 2025 research. The most defensible version of this product reads the actual backend source code (via Claude Code or similar) to understand true intended behavior, then tests the running API against <em>that</em>. This is 5–10x harder to build but catches the most important class of bugs: implementation that diverges from intent. Start with specs for MVP — but the roadmap should include codebase-aware testing as a key moat.</p>
+      </div>
+
+      <div class="insight-card">
+        <div class="insight-num">Insight 02</div>
+        <h3>Your biggest competitor isn't Postman — it's developer apathy</h3>
+        <p>The real competitor is the attitude "our unit tests cover the logic, the API tests just need to verify the endpoint exists." This belief is pervasive and technically wrong — unit tests don't catch integration-level logic bugs — but it's deeply held. Your GTM is not "better than Postman," it's "here is a class of bug you currently cannot find, and here is proof of one we found in production." Every sales conversation starts with a war story, not a feature comparison. Build a library of war stories from your beta users and the HackerOne database before your public launch.</p>
+      </div>
+
+      <div class="insight-card">
+        <div class="insight-num">Insight 03</div>
+        <h3>Test generation quality degrades rapidly without domain grounding — prompt engineering is a product feature</h3>
+        <p>A naive "generate edge cases for this endpoint" prompt to any LLM will produce generic, low-value tests (null values, empty strings, very long strings). The <em>real</em> IP in this product is the prompt engineering layer that grounds test generation in domain context — recognizing that <code>POST /orders</code> is an e-commerce endpoint and therefore the important edge cases are: negative quantities, free items, expired discount codes, and concurrent submission. This domain taxonomy (fintech, e-commerce, auth, inventory, messaging) must be explicitly built and maintained. It is not emergent from the LLM alone, and it is hard for a competitor to replicate quickly.</p>
+      </div>
+
+      <div class="insight-card">
+        <div class="insight-num">Insight 04</div>
+        <h3>The business model should be "per API" not "per seat" — this aligns incentives perfectly</h3>
+        <p>Most dev tools charge per seat. But an API testing tool's value scales with APIs tested, not users. A team of 5 engineers managing 20 microservices is 5x more valuable to you than a team of 5 managing 4. Pricing per active API per month (e.g., $10/API/month, min 5 APIs) aligns your revenue with the exact thing that drives your infrastructure cost (LLM calls per spec, test runs per CI pipeline). It also makes pricing more palatable to finance — it scales predictably with the engineering investment, not headcount.</p>
+      </div>
+
+      <div class="insight-card">
+        <div class="insight-num">Insight 05</div>
+        <h3>The protocol gap is your timing window: gRPC and AsyncAPI are nearly untested</h3>
+        <p>The entire API testing ecosystem — Postman, Schemathesis, Stoplight, all of them — is built around REST + OpenAPI. gRPC is used by virtually every company at scale (Google, Netflix, Uber, most microservices teams) and has essentially no good automated testing tooling. AsyncAPI (Kafka, WebSocket, event-driven APIs) is in the same position. Building a testing tool that claims "REST + gRPC + AsyncAPI" from day one is a significant differentiation in a market where every other tool is REST-only. This is especially relevant because many of the highest-severity business logic bugs (race conditions, event ordering bugs, duplicate message handling) live in async APIs that nobody currently tests automatically.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    APIProbe Research — Deep startup validation report · April 2026 · For internal planning use
+  </div>
+</footer>
+
+<script>
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const match = document.querySelector('nav a[href="#'+e.target.id+'"]');
+      if (match) match.classList.add('active');
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
